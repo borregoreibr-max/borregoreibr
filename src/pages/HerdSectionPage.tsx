@@ -1,17 +1,11 @@
 import { Link, useParams } from 'react-router-dom'
 import { Breadcrumb } from '../components/ArticleCard'
-import { media } from '../data/site'
+import { herdSections } from '../data/pageMeta'
 import { animals, getAnimal } from '../data/animals'
-
-const meta: Record<string, { title: string; desc: string; image: string }> = {
-  reprodutores: { title: 'Reprodutores', desc: 'Área reservada para apresentação dos reprodutores do Borrego Rei. As informações serão publicadas pelo proprietário.', image: media('ovino-destaque.webp') },
-  matrizes: { title: 'Matrizes', desc: 'Área reservada para apresentação das matrizes do rebanho. As informações serão publicadas pelo proprietário.', image: media('rebanho.webp') },
-  borregos: { title: 'Borregos', desc: 'Acompanhamento dos borregos e jovens do rebanho. As informações serão publicadas pelo proprietário.', image: media('ovino-descansando.webp') },
-}
 
 export default function HerdSectionPage() {
   const { seg = '', slug } = useParams()
-  const section = meta[seg]
+  const section = herdSections[seg]
 
   // Individual animal page (prepared for future data)
   if (slug) {

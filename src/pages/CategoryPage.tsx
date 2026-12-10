@@ -1,34 +1,20 @@
 import { useParams, Link } from 'react-router-dom'
 import { getCategory } from '../data/categories'
 import { getByCategory } from '../data/articles'
+import { categoryFallback } from '../data/pageMeta'
 import { ArticleCard, Breadcrumb, SectionTitle } from '../components/ArticleCard'
 import { media } from '../data/site'
-
-const fallback: Record<string, { title: string; description: string; image: string; kicker: string }> = {
-  nascimentos: { title: 'Nascimentos', description: 'Acompanhe os nascimentos e a renovação do nosso rebanho. Em breve novas publicações desta categoria.', image: media('ovino-descansando.webp'), kicker: 'Borrego Rei' },
-  genetica: { title: 'Genética', description: 'Seleção, características e evolução do rebanho. Em breve novas publicações desta categoria.', image: media('ovino-destaque.webp'), kicker: 'Borrego Rei' },
-  ovinocultura: { title: 'Ovinocultura', description: 'Conteúdo sobre o universo da criação de ovinos. Em breve novas publicações desta categoria.', image: media('rebanho.webp'), kicker: 'Universo ovino' },
-  vendas: { title: 'Animais disponíveis', description: 'Para informações sobre disponibilidade de animais, entre em contato pelo Instagram do Borrego Rei. Quando houver animais divulgados, eles aparecerão aqui.', image: media('ovino-destaque.webp'), kicker: 'Borrego Rei' },
-  'borrego-rei': { title: 'Borrego Rei', description: 'A história, a essência e o dia a dia do nosso criatório em Teresina, Piauí.', image: media('sitio-vista-aerea.webp'), kicker: 'O criatório' },
-  manejo: { title: 'Manejo', description: 'Rotina, alimentação e cuidados com os ovinos no Borrego Rei.', image: media('alimentacao.webp'), kicker: 'Rotina' },
-}
+import NotFoundPage from './NotFoundPage'
 
 export default function CategoryPage({ forcedSlug }: { forcedSlug?: string }) {
   const params = useParams()
   const slug = forcedSlug || params.category || ''
   const cat = getCategory(slug)
-  const fb = fallback[slug]
+  const fb = categoryFallback[slug]
   const items = getByCategory(slug)
 
   if (!cat && !fb) {
-    return (
-      <div className="container-site py-16">
-        <Breadcrumb items={[{ label: 'Início', to: '/' }, { label: 'Página não encontrada' }]} />
-        <h1 className="mt-6 font-display text-4xl font-bold">Categoria não encontrada</h1>
-        <p className="mt-4 text-[#555]">A categoria que você procurou não existe.</p>
-        <Link to="/" className="mt-6 inline-block text-brand-green font-semibold hover:underline">Voltar ao início</Link>
-      </div>
-    )
+    return <NotFoundPage />
   }
 
   const title = cat?.label || fb?.title || slug
@@ -64,13 +50,17 @@ export default function CategoryPage({ forcedSlug }: { forcedSlug?: string }) {
           <div className="border border-black/10 bg-[#FAFAFA] p-8">
             <p className="font-display text-2xl font-bold text-[#101010]">Em breve por aqui.</p>
             <p className="mt-3 max-w-2xl leading-relaxed text-[#555]">
-              Ainda não há publicações nesta categoria. Assim que o Borrego Rei divulgar novidades, elas aparecerão nesta página.
+              Ainda não há publicações nesta categoria. Enquanto isso, siga a leitura do Borrego Rei em outras partes do portal.
             </p>
-            {slug === 'vendas' && (
-              <a href="https://www.instagram.com/borregorei/" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex bg-brand-green px-6 py-3 text-[12px] font-bold uppercase tracking-[0.12em] text-white hover:bg-brand-greenLight">
-                Falar pelo Instagram
-              </a>
-            )}
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link to="/noticias/" className="bg-brand-green px-6 py-3 text-[12px] font-bold uppercase tracking-[0.12em] text-white hover:bg-brand-greenLight">Ver publicações</Link>
+              <Link to="/galeria/" className="border border-black/20 px-6 py-3 text-[12px] font-bold uppercase tracking-[0.12em] text-[#222] hover:border-brand-green hover:text-brand-green">Abrir galeria</Link>
+              {slug === 'vendas' && (
+                <a href="https://www.instagram.com/borregorei/" target="_blank" rel="noopener noreferrer" className="border border-black/20 px-6 py-3 text-[12px] font-bold uppercase tracking-[0.12em] text-[#222] hover:border-brand-green hover:text-brand-green">
+                  Falar pelo Instagram
+                </a>
+              )}
+            </div>
           </div>
         )}
       </section>

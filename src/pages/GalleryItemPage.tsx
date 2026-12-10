@@ -2,6 +2,7 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Breadcrumb } from '../components/ArticleCard'
 import { galleryItems, getGalleryItem } from '../data/gallery'
+import { thumbUrl } from '../data/site'
 
 export default function GalleryItemPage() {
   const { slug = '' } = useParams()
@@ -37,7 +38,7 @@ export default function GalleryItemPage() {
                 <h1 className="mt-2 font-display text-3xl font-bold text-[#101010]">{item.caption}</h1>
                 <p className="mt-2 text-sm text-[#666]">{item.alt}</p>
               </div>
-              <p className="shrink-0 text-sm text-[#777]">{index + 1} / {galleryItems.length}</p>
+              <p className="shrink-0 text-sm text-[#707070]">{index + 1} / {galleryItems.length}</p>
             </figcaption>
             <div className="mt-4 flex items-center justify-between gap-4">
               <Link to={`/galeria/${prev.slug}/`} className="inline-flex items-center gap-2 text-sm font-semibold text-[#333] hover:text-brand-green">
@@ -53,7 +54,7 @@ export default function GalleryItemPage() {
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-1">
               {galleryItems.filter((g) => g.slug !== item.slug).slice(0, 4).map((g) => (
                 <Link key={g.slug} to={`/galeria/${g.slug}/`} className="group flex items-center gap-3">
-                  <img src={g.src} alt={g.alt} className="h-20 w-20 object-cover bg-[#eee]" loading="lazy" decoding="async" width={576} height={1024} />
+                  <img src={thumbUrl(g.src)} alt={g.alt} className="h-20 w-20 object-cover bg-[#eee]" loading="lazy" decoding="async" width={320} height={320} />
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-brand-green">{g.category}</p>
                     <p className="mt-1 text-sm font-semibold text-[#222] group-hover:text-brand-green">{g.caption}</p>

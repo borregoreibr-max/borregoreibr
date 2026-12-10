@@ -25,7 +25,6 @@ export default function GalleryPage() {
               key={img.slug}
               to={`/galeria/${img.slug}/`}
               className={`group relative overflow-hidden bg-[#eee] ${i === 0 ? 'col-span-2 row-span-2 min-h-[320px]' : 'min-h-[180px] md:min-h-[240px]'}`}
-              aria-label={`Abrir imagem: ${img.caption}`}
             >
               <img src={img.src} alt={img.alt} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" loading="lazy" decoding="async" width={576} height={1024} />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />

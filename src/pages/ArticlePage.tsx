@@ -43,7 +43,11 @@ export default function ArticlePage() {
             <p className="mt-5 max-w-3xl text-xl leading-relaxed text-[#3F3F3F]">{article.subtitle}</p>
 
             <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-black/10 py-3 text-[13px] text-[#666]">
-              <span>Por <strong className="text-[#222]">{article.author || 'Borrego Rei'}</strong></span>
+              {article.author ? (
+                <span>Por <strong className="text-[#222]">{article.author}</strong></span>
+              ) : (
+                <span><strong className="text-[#222]">{SITE.name}</strong></span>
+              )}
               {article.date && <span>{article.date}</span>}
               <span className="ml-auto flex items-center gap-3">
                 <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-green hover:underline">WhatsApp</a>

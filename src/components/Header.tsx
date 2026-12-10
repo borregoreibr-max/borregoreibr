@@ -1,6 +1,6 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { Menu, X, Search, Instagram } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { SITE, navCategories, media } from '../data/site'
 
 const sideLinks = [
@@ -17,22 +17,66 @@ const sideLinks = [
   { label: 'Contato', to: '/contato/' },
 ]
 
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+
 export default function Header() {
   const [open, setOpen] = useState(false)
   const [q, setQ] = useState('')
   const navigate = useNavigate()
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const panelRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
     return () => { document.body.style.overflow = '' }
   }, [open])
 
+  useEffect(() => {
+    if (!open) return
+    const panel = panelRef.current
+    const focusables = () =>
+      panel ? Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE)) : []
+    focusables()[0]?.focus()
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        setOpen(false)
+        triggerRef.current?.focus()
+        return
+      }
+      if (e.key !== 'Tab') return
+      const items = focusables()
+      if (items.length === 0) return
+      const first = items[0]
+      const last = items[items.length - 1]
+      const active = document.activeElement as HTMLElement | null
+      const inside = active && panel ? panel.contains(active) : false
+      if (e.shiftKey && (!inside || active === first)) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && (!inside || active === last)) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
+
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [open])
+
+  const closeMenu = (restoreFocus: boolean) => {
+    setOpen(false)
+    if (restoreFocus) triggerRef.current?.focus()
+  }
+
   const submit = (e: React.FormEvent) => {
     e.preventDefault()
     const term = q.trim()
     if (!term) return
     navigate(`/pesquisa/?q=${encodeURIComponent(term)}`)
-    setOpen(false)
+    closeMenu(false)
   }
 
   return (
@@ -41,6 +85,7 @@ export default function Header() {
         <div className="container-site grid h-[74px] grid-cols-[1fr_auto_1fr] items-center gap-1 sm:h-[100px]">
           <div className="flex items-center">
             <button
+              ref={triggerRef}
               onClick={() => setOpen(true)}
               className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#252525] hover:text-brand-green"
               aria-label="Abrir menu"
@@ -52,8 +97,8 @@ export default function Header() {
             </button>
           </div>
 
-          <Link to="/" className="flex items-center gap-3 justify-self-center" aria-label="Página inicial Borrego Rei">
-            <img src={media('logo-borrego-rei.webp')} alt="Logomarca Borrego Rei" className="h-16 w-16 object-contain sm:h-[88px] sm:w-[88px]" width={88} height={88} />
+          <Link to="/" className="flex items-center gap-3 justify-self-center">
+            <img src={media('logo-borrego-rei-176.webp')} alt="Logomarca Borrego Rei" className="h-16 w-16 object-contain sm:h-[88px] sm:w-[88px]" width={88} height={88} />
             <div className="hidden border-l border-black/15 pl-4 leading-none sm:block">
               <span className="block font-display text-2xl font-bold tracking-tight text-brand-green sm:text-3xl">Borrego Rei</span>
               <span className="mt-1 hidden text-[10px] font-semibold uppercase tracking-[0.28em] text-[#555] sm:block">Portal de Ovinocultura</span>
@@ -69,7 +114,7 @@ export default function Header() {
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Buscar"
-                className="w-28 bg-transparent py-1.5 text-sm text-[#252525] outline-none placeholder:text-[#777] lg:w-40"
+                className="w-28 bg-transparent py-1.5 text-sm text-[#252525] outline-none placeholder:text-[#707070] lg:w-40"
               />
               <button type="submit" aria-label="Pesquisar" className="p-1.5 text-[#444] hover:text-brand-green">
                 <Search size={18} />
@@ -110,27 +155,34 @@ export default function Header() {
 
       {open && (
         <div className="fixed inset-0 z-[60]">
-          <button className="absolute inset-0 bg-black/40" aria-label="Fechar menu" onClick={() => setOpen(false)} />
-          <aside id="menu-lateral" className="absolute left-0 top-0 flex h-full w-[min(340px,88vw)] flex-col bg-white shadow-2xl">
+          <div className="absolute inset-0 bg-black/40" aria-hidden="true" onClick={() => closeMenu(true)} />
+          <aside
+            id="menu-lateral"
+            ref={panelRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu lateral"
+            className="absolute left-0 top-0 flex h-full w-[min(340px,88vw)] flex-col bg-white shadow-2xl"
+          >
             <div className="flex items-center justify-between border-b border-black/10 px-5 py-4">
               <span className="font-display text-xl font-bold text-brand-green">Borrego Rei</span>
-              <button onClick={() => setOpen(false)} aria-label="Fechar menu" className="p-2 text-[#333] hover:text-brand-green"><X size={22} /></button>
+              <button onClick={() => closeMenu(true)} aria-label="Fechar menu" className="p-2 text-[#333] hover:text-brand-green"><X size={22} /></button>
             </div>
             <form onSubmit={submit} className="border-b border-black/10 px-5 py-4">
               <label htmlFor="busca-menu" className="sr-only">Pesquisar no portal</label>
               <div className="flex items-center border border-black/15 px-3">
-                <input id="busca-menu" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Pesquisar no portal" className="w-full bg-transparent py-3 text-sm outline-none" />
+                <input id="busca-menu" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Pesquisar no portal" className="w-full bg-transparent py-3 text-sm outline-none placeholder:text-[#707070]" />
                 <button type="submit" aria-label="Pesquisar" className="text-[#444] hover:text-brand-green"><Search size={18} /></button>
               </div>
             </form>
-            <nav className="flex-1 overflow-y-auto px-5 py-4" aria-label="Menu lateral">
+            <nav className="flex-1 overflow-y-auto px-5 py-4" aria-label="Navegação do menu">
               <ul className="space-y-1">
                 {sideLinks.map((l) => (
                   <li key={l.to}>
                     <NavLink
                       to={l.to}
                       end={l.to === '/'}
-                      onClick={() => setOpen(false)}
+                      onClick={() => closeMenu(false)}
                       className={({ isActive }) =>
                         `block border-b border-black/5 py-3 text-sm font-semibold uppercase tracking-[0.08em] ${isActive ? 'text-brand-green' : 'text-[#252525] hover:text-brand-green'}`
                       }

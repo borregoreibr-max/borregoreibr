@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight, Camera } from 'lucide-react'
 import { articles, type Article } from '../data/articles'
 import { galleryItems } from '../data/gallery'
-import { navCategories } from '../data/site'
+import { navCategories, thumbUrl } from '../data/site'
 import { ArticleRow, SectionTitle } from '../components/ArticleCard'
 
 function Story({ article, lead = false, photo = false }: { article: Article; lead?: boolean; photo?: boolean }) {
@@ -37,7 +37,7 @@ export default function Home() {
         <p className="folio-label flex items-center gap-2"><Camera size={17} /> Ensaio fotográfico</p>
         <h2><Link to="/galeria/">Retratos do rebanho</Link></h2>
         <ol>{album.map((p,i) => <li key={p.slug}>
-          <Link to={`/galeria/${p.slug}/`} className="portrait-link"><img src={p.src} alt={p.alt} width="88" height="88"/><span><small>Registro 0{i+1}</small>{p.caption}</span></Link>
+          <Link to={`/galeria/${p.slug}/`} className="portrait-link"><img src={thumbUrl(p.src)} alt={p.alt} width="88" height="88"/><span><small>Registro 0{i+1}</small>{p.caption}</span></Link>
         </li>)}</ol>
         <Link className="more-link" to="/galeria/">Abrir a galeria <ArrowUpRight size={16}/></Link>
       </aside>

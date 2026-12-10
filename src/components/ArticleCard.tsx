@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { Article } from '../data/articles'
+import { thumbUrl } from '../data/site'
 
 export function ArticleCard({ article, size = 'md' }: { article: Article; size?: 'sm' | 'md' | 'lg' }) {
   return (
@@ -33,7 +34,7 @@ export function ArticleRow({ article }: { article: Article }) {
     <article className="group border-t border-black/10 py-4 first:border-t-0 first:pt-0">
       <Link to={`/noticias/${article.slug}/`} className="grid grid-cols-[100px_1fr] gap-4 sm:grid-cols-[132px_1fr]">
         <div className="aspect-[4/3] overflow-hidden bg-[#f2f2f2]">
-          <img src={article.image} alt={article.imageAlt} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy" decoding="async" width={576} height={1024} />
+          <img src={thumbUrl(article.image)} alt={article.imageAlt} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy" decoding="async" width={320} height={320} />
         </div>
         <div>
           <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-green">{article.categoryLabel}</p>

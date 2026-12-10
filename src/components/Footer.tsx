@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="container-site grid gap-10 py-12 lg:grid-cols-[1.1fr_0.9fr_0.8fr]">
         <div>
           <div className="flex items-center gap-3">
-            <img src={media('logo-borrego-rei.webp')} alt="Logomarca Borrego Rei" className="h-12 w-12 rounded-full object-cover ring-1 ring-white/20" width={48} height={48} loading="lazy" />
+            <img src={media('logo-borrego-rei-176.webp')} alt="Logomarca Borrego Rei" className="h-12 w-12 rounded-full object-cover ring-1 ring-white/20" width={48} height={48} loading="lazy" />
             <div>
               <p className="font-display text-2xl font-bold text-white">Borrego Rei</p>
               <p className="text-[11px] uppercase tracking-[0.22em] text-[#C0C0C0]">Portal de Ovinocultura</p>

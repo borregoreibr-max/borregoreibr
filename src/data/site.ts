@@ -8,9 +8,15 @@ export const SITE = {
   instagram: 'https://www.instagram.com/borregorei/',
   instagramHandle: '@borregorei',
   base: import.meta.env.BASE_URL,
+  origin: 'https://borregoreibr-max.github.io',
+  url: 'https://borregoreibr-max.github.io/borregoreibr',
+  language: 'pt-BR',
+  locale: 'pt_BR',
 }
 
 export const media = (file: string) => `${import.meta.env.BASE_URL}media/${file}`
+
+export const thumbUrl = (url: string) => url.replace(/\.webp$/, '-320.webp')
 
 export type Category = {
   slug: string
