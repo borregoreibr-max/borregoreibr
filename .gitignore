@@ -1,0 +1,30 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+
+# Arquivos privados e artefatos locais
+/.midia-privada/
+/WhatsApp*
+*.zip
+*.mp4
+*.mp3
+*.wav
+*.tsbuildinfo
+/_fix.*
+.env
+.env.*
+*.pem
+*.key
+*.pfx
