@@ -172,7 +172,7 @@ export default function Header() {
               <label htmlFor="busca-menu" className="sr-only">Pesquisar no portal</label>
               <div className="flex items-center border border-black/15 px-3">
                 <input id="busca-menu" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Pesquisar no portal" className="w-full bg-transparent py-3 text-sm outline-none placeholder:text-[#707070]" />
-                <button type="submit" aria-label="Pesquisar" className="text-[#444] hover:text-brand-green"><Search size={18} /></button>
+                <button type="submit" aria-label="Pesquisar" className="p-1.5 text-[#444] hover:text-brand-green"><Search size={18} /></button>
               </div>
             </form>
             <nav className="flex-1 overflow-y-auto px-5 py-4" aria-label="Navegação do menu">
